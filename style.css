@@ -1,0 +1,280 @@
+:root{
+  --bg:#ffffff;
+  --ink:#111;
+  --muted:#333;
+  --border:#111;
+  --stroke:1px;
+  --radius:28px;
+  --pill:999px;
+}
+
+*{ box-sizing:border-box; }
+
+html, body{
+  height:100%;
+  margin:0;
+  background:var(--bg);
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  color:var(--ink);
+}
+
+/* ===== LAYOUT ===== */
+.page{
+  height:100vh;
+  display:flex;
+  gap:56px;
+  padding:44px 54px;
+  align-items:flex-start;
+  position:relative;
+}
+
+/* No cambiamos el layout al cerrar panel */
+.page.layout--collapsed{
+  gap:56px;
+  padding:44px 54px;
+}
+
+/* ===== PANEL ===== */
+.panel{
+  width:330px;
+  border:var(--stroke) solid var(--border);
+  border-radius:var(--radius);
+  position:relative;
+  max-height:calc(100vh - 88px);
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+  background:#fff;
+
+  /* (opcional) transición suave al ocultar/mostrar */
+  transition: opacity .18s ease, visibility .18s ease;
+}
+
+/* Contenido con scroll */
+.panel-inner{
+  padding:34px 26px 18px;
+  overflow:auto;
+  padding-bottom:110px;
+  scrollbar-width:thin;
+  scrollbar-color:#111 #fff;
+}
+
+/* Scrollbar visible negra */
+.panel-inner::-webkit-scrollbar{ width:10px; }
+.panel-inner::-webkit-scrollbar-track{
+  background:#fff;
+  border-left:1px solid #111;
+}
+.panel-inner::-webkit-scrollbar-thumb{
+  background:#111;
+  border-radius:999px;
+  border:2px solid #fff;
+}
+
+/* Aire final limpio */
+.panel-bottom-space{ height:34px; }
+
+/* Flecha inferior (cerrar panel) */
+.panel-toggle{
+  position:absolute;
+  bottom:0;
+  left:0;
+  right:0;
+  height:46px;
+  border:0;
+  border-top:var(--stroke) solid var(--border);
+  background:#fff;
+  cursor:pointer;
+  font-size:18px;
+}
+
+/* ✅ CLAVE: Panel “cerrado” pero manteniendo espacio (NO se mueve el canvas) */
+.panel--collapsed{
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none; /* no se puede clicar */
+}
+
+/* Botón para reabrir panel */
+.panel-reopen{
+  display:none;
+  position:fixed;
+  top:26px;
+  left:26px;
+  width:260px;
+  height:44px;
+  border-radius:var(--pill);
+  border:var(--stroke) solid var(--border);
+  background:#fff;
+  cursor:pointer;
+  font-size:18px;
+  align-items:center;
+  justify-content:center;
+  z-index:9999;
+}
+
+/* ===== TEXTO ===== */
+.brand{
+  margin:0 0 10px;
+  font-size:44px;
+  line-height:1;
+}
+
+.desc{
+  margin:0 0 22px;
+  font-size:14px;
+  line-height:1.25;
+  color:var(--muted);
+}
+
+.section{ margin-top:18px; }
+
+.section-title{
+  font-weight:700;
+  font-size:14px;
+  margin-bottom:10px;
+}
+
+.row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+  margin:8px 0;
+}
+
+.label{ width:110px; }
+
+/* ===== SELECT ===== */
+.select-pill{
+  width:175px;
+  height:28px;
+  border-radius:var(--pill);
+  border:var(--stroke) solid var(--border);
+  background:#000;
+  color:#fff;
+  padding:0 34px 0 12px;
+  appearance:none;
+  cursor:pointer;
+  background-image:
+    linear-gradient(45deg, transparent 50%, #fff 50%),
+    linear-gradient(135deg, #fff 50%, transparent 50%);
+  background-position:
+    calc(100% - 16px) 11px,
+    calc(100% - 11px) 11px;
+  background-size:5px 5px;
+  background-repeat:no-repeat;
+}
+
+/* ===== SLIDER ===== */
+.slider{
+  width:175px;
+  appearance:none;
+  background:transparent;
+}
+
+.slider::-webkit-slider-runnable-track{
+  height:2px;
+  background:#111;
+}
+
+.slider::-webkit-slider-thumb{
+  appearance:none;
+  width:10px;
+  height:10px;
+  border-radius:50%;
+  background:#111;
+  margin-top:-4px;
+}
+
+/* ===== COLOR PICKER ===== */
+.color-pill{
+  width:175px;
+  height:22px;
+  border-radius:6px;
+  border:var(--stroke) solid var(--border);
+  display:flex;
+  overflow:hidden;
+  position:relative;
+  background:#fff;
+}
+
+.color-pill input{
+  opacity:0;
+  position:absolute;
+  inset:0;
+  cursor:pointer;
+}
+
+.color-pill__swatch{
+  flex:1;
+  background:#ff0000;
+}
+
+.color-pill__arrow{
+  width:22px;
+  border-left:var(--stroke) solid var(--border);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+/* ===== BOTONES ===== */
+.btn-pill{
+  width:175px;
+  height:28px;
+  border-radius:var(--pill);
+  border:var(--stroke) solid var(--border);
+  background:#fff;
+  text-align:left;
+  padding:0 14px;
+  cursor:pointer;
+  margin:5px 0;
+}
+
+.btn-pill.wide{ width:100%; }
+
+/* ===== INPUTS ===== */
+.two-col{ align-items:flex-end; }
+
+.input-pill{
+  width:120px;
+  height:28px;
+  border-radius:var(--pill);
+  border:var(--stroke) solid var(--border);
+  padding:0 12px;
+}
+
+/* ===== STAGE / CANVAS ===== */
+.stage{
+  flex:1;
+  padding-top:6px;
+  display:flex;
+  justify-content:flex-start;
+  align-items:flex-start;
+}
+
+/* Marco ajustado al contenido */
+.canvas-card{
+  flex:0 0 auto;
+  border:var(--stroke) solid var(--border);
+  border-radius:18px;
+  padding:18px;
+  background:#fff;
+}
+
+canvas{ display:block; }
+
+/* ===== FIRMA ===== */
+.signature{
+  position:fixed;
+  right:60px;
+  bottom:34px;
+  font-size:22px;
+  line-height:1.12;
+  text-decoration:none;
+  color:var(--ink);
+  transition:opacity .15s ease;
+}
+
+.signature:hover{ opacity:0.55; }

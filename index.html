@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>GridLab</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/p5@1.11.11/lib/p5.min.js"></script>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <div class="page">
+      <!-- BOTON EXTERNO PARA REABRIR (solo aparece cuando el panel está cerrado) -->
+      <button id="panelReopen" class="panel-reopen" aria-label="Open panel">↓</button>
+
+      <!-- PANEL -->
+      <aside class="panel" id="panel">
+        <div class="panel-inner">
+          <h1 class="brand">GridLab</h1>
+          <p class="desc">
+            An interactive tool for<br />
+            creating modular<br />
+            compositions using a grid<br />
+            system.
+          </p>
+
+          <div class="section">
+            <div class="section-title">Geometry</div>
+
+            <div class="row">
+              <div class="label">Shape</div>
+              <select id="shapeSelect" class="select-pill">
+                <option value="circle">Circle</option>
+                <option value="square">Square</option>
+                <option value="rectangle">Rectangle</option>
+              </select>
+            </div>
+
+            <div class="row row-slider">
+              <div class="label">Modules</div>
+              <input id="modulesSlider" type="range" min="1" max="4" step="1" value="1" class="slider" />
+            </div>
+
+            <div class="row row-slider">
+              <div class="label">Grid size</div>
+              <input id="gridSizeSlider" type="range" min="20" max="100" step="5" value="40" class="slider" />
+            </div>
+          </div>
+
+          <div class="section">
+            <div class="section-title">Color</div>
+
+            <div class="row">
+              <div class="label">Shape color</div>
+              <label class="color-pill">
+                <input id="shapeColor" type="color" value="#ff0000" />
+                <span class="color-pill__swatch"></span>
+                <span class="color-pill__arrow">↓</span>
+              </label>
+            </div>
+
+            <div class="row">
+              <div class="label">Background</div>
+              <label class="color-pill">
+                <input id="bgColor" type="color" value="#ffffff" />
+                <span class="color-pill__swatch"></span>
+                <span class="color-pill__arrow">↓</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="section">
+            <div class="section-title">Canvas</div>
+            <button id="toggleGridBtn" class="btn-pill">Show or hide grid</button>
+            <button id="deleteModeBtn" class="btn-pill">Delete mode</button>
+            <button id="clearBtn" class="btn-pill">Clear all</button>
+          </div>
+
+          <div class="section">
+            <div class="row two-col">
+              <div>
+                <div class="section-title">Width</div>
+                <input id="canvasW" class="input-pill" type="number" value="400" />
+              </div>
+              <div>
+                <div class="section-title">Height</div>
+                <input id="canvasH" class="input-pill" type="number" value="400" />
+              </div>
+            </div>
+
+            <button id="resizeBtn" class="btn-pill">Resize</button>
+          </div>
+
+          <div class="section">
+            <div class="section-title">Export</div>
+            <button id="saveBtn" class="btn-pill wide">Save as PNG</button>
+            <button id="saveTransparentBtn" class="btn-pill wide">Save as transparent PNG</button>
+
+            <!-- Aire extra abajo (limpio) -->
+            <div class="panel-bottom-space"></div>
+          </div>
+        </div>
+
+        <!-- Flecha inferior (cierra el panel) -->
+        <button id="panelToggle" class="panel-toggle" aria-label="Close panel">↑</button>
+      </aside>
+
+      <!-- CANVAS -->
+      <main class="stage">
+        <div class="canvas-card">
+          <div id="canvas-holder"></div>
+        </div>
+      </main>
+
+      <!-- FIRMA -->
+      <a
+        class="signature"
+        href="https://lucasmiralles.com"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <div>Lucas Miralles</div>
+        <div>2026</div>
+      </a>
+    </div>
+
+    <script src="sketch.js"></script>
+
+    <script>
+      const panel = document.getElementById("panel");
+      const closeBtn = document.getElementById("panelToggle");
+      const reopenBtn = document.getElementById("panelReopen");
+
+      function updatePanelUI() {
+        const collapsed = panel.classList.contains("panel--collapsed");
+        reopenBtn.style.display = collapsed ? "flex" : "none";
+      }
+
+      closeBtn.addEventListener("click", () => {
+        panel.classList.add("panel--collapsed");
+        updatePanelUI();
+      });
+
+      reopenBtn.addEventListener("click", () => {
+        panel.classList.remove("panel--collapsed");
+        updatePanelUI();
+      });
+
+      updatePanelUI();
+    </script>
+  </body>
+</html>
